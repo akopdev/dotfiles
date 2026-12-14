@@ -77,3 +77,24 @@ autocmd({ "BufRead", "BufNewFile" }, {
     vim.bo.modifiable = true
   end,
 })
+
+-- Default tab is markdown
+autocmd("BufEnter", {
+  callback = function(args)
+    local bo = vim.bo[args.buf]
+    if args.file == "" and bo.buftype == "" and bo.filetype == "" then
+      bo.filetype = "markdown"
+      vim.b[args.buf].default_markdown = true
+    end
+  end,
+})
+
+-- Once such a buffer gets a real name, re-detect its filetype
+autocmd("BufFilePost", {
+  callback = function(args)
+    if vim.b[args.buf].default_markdown then
+      vim.b[args.buf].default_markdown = nil
+      vim.api.nvim_buf_call(args.buf, function() vim.cmd("filetype detect") end)
+    end
+  end,
+})
