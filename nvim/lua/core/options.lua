@@ -2,7 +2,7 @@ local set = vim.opt
 
 set.spell = true
 set.spelllang = { "en" }
-set.spellsuggest = { "best", 9 }
+set.spellsuggest = "best,9"
 set.number = true
 set.relativenumber = true
 set.ruler = true

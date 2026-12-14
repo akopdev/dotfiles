@@ -27,6 +27,6 @@ local core_modules = {
 for _, module in ipairs(core_modules) do
   local ok, err = pcall(require, module)
   if not ok then
-    return
+    vim.notify(("Failed to load %s:\n%s"):format(module, err), vim.log.levels.ERROR)
   end
 end
