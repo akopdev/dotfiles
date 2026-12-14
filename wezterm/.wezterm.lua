@@ -49,6 +49,8 @@ config.keys = {
 	{ key = "k", mods = mod .. "|SHIFT", action = act.AdjustPaneSize { "Up", 5 } },
 	{ key = "l", mods = mod .. "|SHIFT", action = act.AdjustPaneSize { "Right", 5 } },
 	{ key = "-", mods = mod,             action = act.SplitVertical{ domain = "CurrentPaneDomain" } },
+	-- Rename tmux window (prefix + r)
+	{ key = "r", mods = mod,             action = act.SendString "\x02r" },
 }
 
 config.key_tables = {

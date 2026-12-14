@@ -29,6 +29,10 @@ keybind = alt+tab=text:\x02\x09
 keybind = cmd+shift+tab=text:\x02\x1b\x5b\x5a
 keybind = alt+shift+tab=text:\x02\x1b\x5b\x5a
 
+# Rename window (prefix + r)
+keybind = cmd+r=text:\x02r
+keybind = alt+r=text:\x02r
+
 # Pane Selection (h, j, k, l)
 keybind = cmd+h=text:\x02h
 keybind = cmd+j=text:\x02j
